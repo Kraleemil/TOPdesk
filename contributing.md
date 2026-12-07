@@ -24,7 +24,7 @@ The reality is that code will contain bugs, even with thorough testing, issues c
 
 ### Before you file a bug report
 
-* **Ensure you are running the latest version of the module.** If you are running an older version of the module, try updating the module and testing if the issue remains. If you installed the module from the [PowerShell Gallery](https://powershellgallery.com), use this command to update the module: ``` PS> Update-Module -Name TOPdeskPS ```.
+* **Ensure you are running the latest version of the module.** If you are running an older version of the module, try updating the module and testing if the issue remains. If you installed the module from the [PowerShell Gallery](https://powershellgallery.com), use this command to update the module: ``` PS> Update-Module -Name TOPdesk ```.
 * **Ensure that you are using the CMDLet correctly.** Have you checked the help? Sometimes we assume we know how a specific function or CMDLet works, and it turns out we are wrong. The command ```Get-Help``` is your friend!
 * **Has the issue been reported before?** You might not be the only person who has reported the issue. Check out the [Issues][Issues] and look through any current Issues that may match the issue you are experiencing.
 
@@ -56,14 +56,14 @@ The tests use Pester 4 and PSFramework, and run on Windows PowerShell 5.1 and Po
 Install-Module Pester -RequiredVersion 4.10.1 -SkipPublisherCheck -Scope CurrentUser
 Install-Module PSFramework, PSScriptAnalyzer -Scope CurrentUser
 Import-Module Pester -RequiredVersion 4.10.1
-.\TOPdeskPS\tests\pester.ps1
+.\TOPdesk\tests\pester.ps1
 ```
 
 CI runs the same suite on every pull request, see [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Commands from the operations table
 
-Most commands for the newer TOPdesk APIs are not files in `TOPdeskPS/functions`: `TOPdeskPS/data/operations.json` describes them and the module creates them at import (`internal/scripts/operations.ps1`, `Invoke-TdOperation`). The table is generated from the official TOPdesk API specifications, so don't edit it by hand; CI fails when it doesn't match the generator. Change `build/apigen/overrides.yaml` or the generator instead and run `python build/apigen/apigen.py fetch --locked` and `python build/apigen/apigen.py generate`. To give a command hand-written behaviour, add a file to `TOPdeskPS/functions`; the generator then leaves that operation out of the table. See [build/apigen/README.md](build/apigen/README.md).
+Most commands for the newer TOPdesk APIs are not files in `TOPdesk/functions`: `TOPdesk/data/operations.json` describes them and the module creates them at import (`internal/scripts/operations.ps1`, `Invoke-TdOperation`). The table is generated from the official TOPdesk API specifications, so don't edit it by hand; CI fails when it doesn't match the generator. Change `build/apigen/overrides.yaml` or the generator instead and run `python build/apigen/apigen.py fetch --locked` and `python build/apigen/apigen.py generate`. To give a command hand-written behaviour, add a file to `TOPdesk/functions`; the generator then leaves that operation out of the table. See [build/apigen/README.md](build/apigen/README.md).
 
 ## Suggesting New Features and Enhancements
 
@@ -71,7 +71,7 @@ Got a killer idea for a new feature? Maybe you want to suggest a minor improveme
 
 ### Before you submit an enhancement suggestion
 
-* **Ensure you are running the latest version of the module.** The feature you require might be included in a new version of the module. If you installed the module from the Gallery, use this command to update the module: ``` PS> Update-Module -Name TOPdeskPS ```.
+* **Ensure you are running the latest version of the module.** The feature you require might be included in a new version of the module. If you installed the module from the Gallery, use this command to update the module: ``` PS> Update-Module -Name TOPdesk ```.
 * **Ensure that you are using the CMDLet correctly.** Have you checked the help? Perhaps the feature has already been implemented but you just haven't discovered it yet! The command ```Get-Help``` is your friend!
 * **Has the feature been requested before?** You might not be the only person who has requested this new feature. If it has, add a comment to the existing issue instead of opening a new one. Be sure to checkout closed issues as well, the feature may have been previously implemented or rejected.
 

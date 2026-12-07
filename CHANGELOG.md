@@ -1,6 +1,8 @@
-# TOPdeskPS Release History
+# TOPdesk Release History
 
 ## 0.2.1
+
+The module is renamed from TOPdeskPS to TOPdesk, after the repository (now github.com/Kraleemil/TOPdesk), and is published under that name in the PowerShell Gallery: `Install-Module TOPdesk`. The commands keep their names. Settings are now stored as `TOPdesk.*` instead of `TOPdeskPS.*`, so a URL saved with `Connect-TdService -Register` must be registered once more.
 
 Fixes for open issues and pull requests of the original repository (AndrewPla/TOPdeskPS).
 

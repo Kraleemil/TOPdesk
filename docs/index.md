@@ -1,13 +1,13 @@
 
 # Quick Start
-These quick start guides are designed to get you up and running with TOPdeskPS.
-- Connecting to TOPdeskPS for the first time
+These quick start guides are designed to get you up and running with TOPdesk.
+- Connecting to TOPdesk for the first time
 - Look at current incidents
 - Get a list of all operators
-- Use TOPdeskPS to automate the closure of incidents
+- Use TOPdesk to automate the closure of incidents
 
 ## Documentation
-- [Command Reference](https://andrewpla.github.io/TOPdeskPS/commands/TOPdeskPS.html)
+- [Command Reference](https://kraleemil.github.io/TOPdesk/commands/TOPdesk.html)
 
 
 
@@ -19,13 +19,13 @@ Create a separate permission group that only allows the use of the API. Enable p
 
 Link the newly created permission group to users that should be able to use the API. The permissions/rights for the other modules can come from other permission groups.
 
-### Installing TOPdeskPS
+### Installing TOPdesk
 
-TOPdeskPS is hosted on the PowerShell Gallery and can be installed by running Install-Module.
+TOPdesk is hosted on the PowerShell Gallery and can be installed by running Install-Module.
 
 ```powershell
-Install-Module TOPdeskPS -Repository PSGallery -Scope CurrentUser
+Install-Module TOPdesk -Repository PSGallery -Scope CurrentUser
 ```
 
-### Contributing to TOPdeskPS
+### Contributing to TOPdesk
 

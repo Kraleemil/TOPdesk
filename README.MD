@@ -1,6 +1,6 @@
-# TOPdeskPS
+# TOPdesk
 
-[![CI](https://github.com/Kraleemil/TOPdeskPS/actions/workflows/ci.yml/badge.svg)](https://github.com/Kraleemil/TOPdeskPS/actions/workflows/ci.yml)
+[![CI](https://github.com/Kraleemil/TOPdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Kraleemil/TOPdesk/actions/workflows/ci.yml)
 
 ## Description
 
@@ -13,9 +13,9 @@ In order to connect to TOPdesk you will need to have an account with the require
 See https://developers.topdesk.com/tutorial.html#show-collapse-config-topdesk for instructions on how to grant API permissions and how to generate an application password if you prefer. This module supports using an application password and using standard topdesk login creds.
 
 ## Installing the module
-TOPdeskPS is published to the PowerShell gallery and can be installed by running:
+TOPdesk is published to the PowerShell gallery and can be installed by running:
 ```powershell
-  Install-Module -Name TOPdeskPS -Repository PSGallery -Scope CurrentUser
+  Install-Module -Name TOPdesk -Repository PSGallery -Scope CurrentUser
 ```
 
 ## Connecting to TOPdesk
@@ -107,7 +107,7 @@ Send-TdNotification -Title 'TOPdesk notification from PS!' -Body "You've got the
 
 ## Supported TOPdesk APIs
 
-TOPdeskPS covers the TOPdesk REST APIs for Incident Management, Change Management, Asset Management, Supporting Files, Knowledge Base, Operations Management, Reservations, Visitor Registration, Services, Settings, SSP Look and Feel, Task Notifications, Access Roles and Custom Action Support. A few examples:
+TOPdesk covers the TOPdesk REST APIs for Incident Management, Change Management, Asset Management, Supporting Files, Knowledge Base, Operations Management, Reservations, Visitor Registration, Services, Settings, SSP Look and Feel, Task Notifications, Access Roles and Custom Action Support. A few examples:
 
 ```powershell
   Get-TdReservation -Query 'status==planned' -ResultSize 20
@@ -117,7 +117,7 @@ TOPdeskPS covers the TOPdesk REST APIs for Incident Management, Change Managemen
   Save-TdIncidentAttachment -Id $incidentId -AttachmentId $attachmentId -OutFile .\attachment.pdf
 ```
 
-[docs/api-coverage.md](docs/api-coverage.md) lists every operation of the official API specifications with the command that covers it. The commands for the newer APIs are not separate files: [TOPdeskPS/data/operations.json](TOPdeskPS/data/operations.json) describes them (one line per command, generated from the specifications) and the module creates them when it is imported, all sharing one implementation (`Invoke-TdOperation`). See [build/apigen](build/apigen/README.md) for how to update the table when TOPdesk publishes a new version.
+[docs/api-coverage.md](docs/api-coverage.md) lists every operation of the official API specifications with the command that covers it. The commands for the newer APIs are not separate files: [TOPdesk/data/operations.json](TOPdesk/data/operations.json) describes them (one line per command, generated from the specifications) and the module creates them when it is imported, all sharing one implementation (`Invoke-TdOperation`). See [build/apigen](build/apigen/README.md) for how to update the table when TOPdesk publishes a new version.
 
 ## Automation
 
@@ -133,10 +133,31 @@ Dependabot keeps the actions used by the workflows up to date.
 
 Settings the workflows need:
 - **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests** for the weekly API update to open its pull request. Without it the workflow opens an issue instead. Pull requests opened by the workflow don't start CI by themselves (a GitHub rule for the built-in token); push a commit to the branch, or run CI on it by hand.
-- **Settings > Secrets and variables > Actions > `PSGALLERY_API_KEY`** for publishing. The key's account must own the name TOPdeskPS in the PowerShell Gallery.
+- **Settings > Secrets and variables > Actions > `PSGALLERY_API_KEY`** for publishing. The key's account must own the name TOPdesk in the PowerShell Gallery.
+
+### Publishing to the PowerShell Gallery
+
+1. Sign in at [powershellgallery.com](https://www.powershellgallery.com), open **API Keys** and create a key with the scope **Push new packages and package versions**, for the glob pattern `TOPdesk`.
+2. In this repository, add it as the secret **Settings > Secrets and variables > Actions > New repository secret**, named `PSGALLERY_API_KEY`.
+3. Set the same version in `ModuleVersion` of `TOPdesk/TOPdesk.psd1` and `$script:ModuleVersion` of `TOPdesk/TOPdesk.psm1`, add a section for it to `CHANGELOG.md`, and merge to Development.
+4. Push a tag for that version:
+
+   ```
+   git tag v0.2.1
+   git push origin v0.2.1
+   ```
+
+The Publish workflow runs the tests, publishes the module and creates the GitHub release. The package then appears under **Manage Packages** in your gallery account.
+
+To publish by hand instead, from the repository root:
+
+```powershell
+Install-Module PSFramework -Scope CurrentUser
+Publish-Module -Path ./TOPdesk -NuGetApiKey <your key>
+```
 
 ## Documentation
-For the full web based documentation visit the [TOPdeskPS site](https://andrewpla.github.io/TOPdeskPS)
+For the full web based documentation visit the [TOPdesk site](https://kraleemil.github.io/TOPdesk)
 
 ## Release History
 
@@ -144,4 +165,4 @@ A detailed release history is contained in the [Change Log](CHANGELOG.md).
 
 ## License
 
-TOPdeskPS is provided under the [MIT license](LICENSE.md).
+TOPdesk is provided under the [MIT license](LICENSE.md).

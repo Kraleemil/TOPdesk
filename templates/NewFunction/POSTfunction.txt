@@ -12,7 +12,7 @@ function <%=$PLASTER_PARAM_FunctionName%> {
     PS C:\> <%=$PLASTER_PARAM_ExampleCode%>
     <%=$PLASTER_PARAM_ExampleText%>
 #>
-[CmdletBinding(HelpUri = 'https://andrewpla.github.io/TOPdeskPS/commands/<%=$PLASTER_PARAM_FunctionName%>',
+[CmdletBinding(HelpUri = 'https://kraleemil.github.io/TOPdesk/commands/<%=$PLASTER_PARAM_FunctionName%>',
         SupportsShouldProcess = $true)]
     param
     (

@@ -83,7 +83,7 @@ covered:
 skip:
   GET /.well-known/oauth-authorization-server: OAuth authorization server metadata for interactive OAuth clients, not a PowerShell use case.
   GET /services/oauth/authorize: Interactive OAuth authorization (browser redirect), not a PowerShell use case.
-  POST /oauth/token: OAuth token exchange for OAuth clients; TOPdeskPS authenticates with application passwords.
+  POST /oauth/token: OAuth token exchange for OAuth clients; TOPdesk authenticates with application passwords.
 
 # Notes shown in docs/api-coverage.md for hand-written functions that still use
 # an endpoint that is deprecated or missing from the current specifications.

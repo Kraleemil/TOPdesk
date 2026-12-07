@@ -3,8 +3,8 @@
     Writes the markdown command reference in docs/commands from the comment-based help.
 
 .DESCRIPTION
-    Produces one markdown file per command in TOPdeskPS/functions, in the same layout platyPS uses
-    (docs/commands/TOPdeskPS/<Command>.md), and the index docs/commands/TOPdeskPS.md.
+    Produces one markdown file per command in TOPdesk/functions, in the same layout platyPS uses
+    (docs/commands/TOPdesk/<Command>.md), and the index docs/commands/TOPdesk.md.
     The commands created from the TOPdesk operations table (data/operations.json) get no page;
     their help is in the module (Get-Help) and docs/api-coverage.md lists them.
 
@@ -22,14 +22,14 @@ param (
     $Name,
 
     [string]
-    $ModulePath = (Join-Path $PSScriptRoot '..\TOPdeskPS\TOPdeskPS.psd1'),
+    $ModulePath = (Join-Path $PSScriptRoot '..\TOPdesk\TOPdesk.psd1'),
 
     [string]
     $OutputPath = (Join-Path $PSScriptRoot '..\docs\commands')
 )
 
 $module = Import-Module $ModulePath -Force -PassThru
-$commandFolder = Join-Path $OutputPath 'TOPdeskPS'
+$commandFolder = Join-Path $OutputPath 'TOPdesk'
 $null = New-Item -ItemType Directory -Path $commandFolder -Force
 $common = [System.Management.Automation.PSCmdlet]::CommonParameters + [System.Management.Automation.PSCmdlet]::OptionalCommonParameters
 
@@ -46,8 +46,8 @@ foreach ($commandName in $names) {
     $help = Get-Help $commandName -Full
     $sb = [System.Text.StringBuilder]::new()
     $null = $sb.AppendLine('---')
-    $null = $sb.AppendLine('external help file: TOPdeskPS-help.xml')
-    $null = $sb.AppendLine('Module Name: TOPdeskPS')
+    $null = $sb.AppendLine('external help file: TOPdesk-help.xml')
+    $null = $sb.AppendLine('Module Name: TOPdesk')
     $null = $sb.AppendLine("online version: $($command.HelpUri)")
     $null = $sb.AppendLine('schema: 2.0.0')
     $null = $sb.AppendLine('---')
@@ -140,6 +140,6 @@ foreach ($commandName in $names) {
 # Remove pages of commands that no longer exist.
 Get-ChildItem $commandFolder -Filter '*.md' | Where-Object BaseName -NotIn $names | Remove-Item
 
-$index = @('# TOPdeskPS Command Reference', '') + ($names | ForEach-Object { " - [$_](TOPdeskPS/$_.html)" }) + @(
+$index = @('# TOPdesk Command Reference', '') + ($names | ForEach-Object { " - [$_](TOPdesk/$_.html)" }) + @(
     '', 'The commands for the other TOPdesk API operations are created from the official API specifications; [api-coverage.md](../api-coverage.md) lists them. Use `Get-Help <command>` for their help.')
-[System.IO.File]::WriteAllText((Join-Path $OutputPath 'TOPdeskPS.md'), (($index -join "`n") + "`n"), [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllText((Join-Path $OutputPath 'TOPdesk.md'), (($index -join "`n") + "`n"), [System.Text.UTF8Encoding]::new($false))
