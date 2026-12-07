@@ -92,7 +92,7 @@
             Tags = @('TOPdesk', 'API')
 
             # A URL to the license for this module.
-            LicenseUri = 'https://github.com/Kraleemil/TOPdesk/blob/Development/LICENSE.md'
+            LicenseUri = 'https://github.com/Kraleemil/TOPdesk/blob/master/LICENSE.md'
 
             # A URL to the main website for this project.
             ProjectUri = 'https://kraleemil.github.io/TOPdesk'
@@ -101,7 +101,7 @@
             # IconUri = ''
 
             # ReleaseNotes of this module
-            ReleaseNotes = 'https://github.com/Kraleemil/TOPdesk/blob/Development/CHANGELOG.md'
+            ReleaseNotes = 'https://github.com/Kraleemil/TOPdesk/blob/master/CHANGELOG.md'
 
         } # End of PSData hashtable
 

@@ -139,7 +139,7 @@ Settings the workflows need:
 
 1. Sign in at [powershellgallery.com](https://www.powershellgallery.com), open **API Keys** and create a key with the scope **Push new packages and package versions**, for the glob pattern `TOPdesk`.
 2. In this repository, add it as the secret **Settings > Secrets and variables > Actions > New repository secret**, named `PSGALLERY_API_KEY`.
-3. Set the same version in `ModuleVersion` of `TOPdesk/TOPdesk.psd1` and `$script:ModuleVersion` of `TOPdesk/TOPdesk.psm1`, add a section for it to `CHANGELOG.md`, and merge to Development.
+3. Set the same version in `ModuleVersion` of `TOPdesk/TOPdesk.psd1` and `$script:ModuleVersion` of `TOPdesk/TOPdesk.psm1`, add a section for it to `CHANGELOG.md`, and merge to master.
 4. Push a tag for that version:
 
    ```

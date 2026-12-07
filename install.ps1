@@ -11,7 +11,7 @@
 #		- Moving that content to a module folder in either program files (default) or the user profile
 #
 #	.PARAMETER Branch
-#		The branch to install. Installs Development by default.
+#		The branch to install. Installs master by default.
 #		Unknown branches will terminate the script in error.
 #
 #	.PARAMETER UserMode
@@ -23,7 +23,7 @@
 [CmdletBinding()]
 Param (
 	[string]
-	$Branch = "Development",
+	$Branch = "master",
 
 	[switch]
 	$UserMode,
