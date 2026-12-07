@@ -32,7 +32,7 @@ Task UpdateModule -Depends Init {
     # Grab all of the functions inside of our functions folder. This avoids any private functions that we don't want to export.
 
     "Setting Functions to Export"
-    $functionsToExport = Get-ChildItem "$ProjectRoot\TOPdeskPS\functions" -Recurse -Filter '*.ps1' |
+    $functionsToExport = Get-ChildItem "$ProjectRoot\TOPdesk\functions" -Recurse -Filter '*.ps1' |
     Select-Object -ExpandProperty Basename |
     Sort-Object
 
@@ -42,7 +42,7 @@ Task UpdateModule -Depends Init {
 
     # Bump the module version if we didn't manually bump it
     Try {
-        $GalleryVersion = Get-NextNugetPackageVersion -Name TOPdeskPS -ErrorAction Stop
+        $GalleryVersion = Get-NextNugetPackageVersion -Name TOPdesk -ErrorAction Stop
         $GithubVersion = Get-MetaData -Path $env:BHPSModuleManifest -PropertyName ModuleVersion -ErrorAction Stop
         if ($GalleryVersion -ge $GithubVersion) {
             Update-Metadata -Path $env:BHPSModuleManifest -PropertyName ModuleVersion -Value $GalleryVersion -ErrorAction stop
@@ -50,7 +50,7 @@ Task UpdateModule -Depends Init {
         }
     }
     Catch {
-        "Failed to update version for 'TOPdeskPS': $_.`nContinuing with existing version"
+        "Failed to update version for 'TOPdesk': $_.`nContinuing with existing version"
     }
 
     # Set the value of $script:ModuleVersion in the .psm1. This is consumed by the license functionality of psframework.
@@ -81,7 +81,7 @@ Task Test -Depends UpdateModule {
     # Need to tell psake or it will proceed to the deployment. Danger!
 
     try {
-        & "$ProjectRoot\TOPdeskPS\tests\pester.ps1" -Show 'fails'
+        & "$ProjectRoot\TOPdesk\tests\pester.ps1" -Show 'fails'
     }
     catch {
         Write-Error "Failed tests, build failed"
@@ -116,7 +116,7 @@ Task BuildMarkdown -Depends Test {
     $docspath = "$ProjectRoot\docs\commands"
     $excludedCommands = @("")
     Import-Module "$env:BHPSModuleManifest" -force -Global
-    $commands = Get-Command -Module TOPdeskPS -CommandType Function, Cmdlet | Select-Object -ExpandProperty Name | Where-Object {
+    $commands = Get-Command -Module TOPdesk -CommandType Function, Cmdlet | Select-Object -ExpandProperty Name | Where-Object {
         $_ -notin $excludedCommands
     } | Sort-Object
 
@@ -124,12 +124,12 @@ Task BuildMarkdown -Depends Test {
      -Commands `n $($commands|out-string)"
     $lines
     "Creating markdown help files."
-    Remove-Item "$($docsPath)\TOPdeskPS" -Recurse -ErrorAction Ignore
-    $null = New-Item "$($docsPath)\TOPdeskPS" -ItemType Directory
-    $null = New-MarkdownHelp -Command $commands -OutputFolder "$($docsPath)\TOPdeskPS"
+    Remove-Item "$($docsPath)\TOPdesk" -Recurse -ErrorAction Ignore
+    $null = New-Item "$($docsPath)\TOPdesk" -ItemType Directory
+    $null = New-MarkdownHelp -Command $commands -OutputFolder "$($docsPath)\TOPdesk"
 
     Write-PSFMessage -Level Verbose -Message "  Creating index file"
-    Set-Content -Path "$($docsPath)\TOPdeskPS.md" -Value @"
+    Set-Content -Path "$($docsPath)\TOPdesk.md" -Value @"
 # $env:BHProjectName Command Reference
 
 "@ -Encoding Ascii
@@ -149,7 +149,7 @@ Task Compile -depends Test {
     $publishDir = New-Item -Path $ProjectRoot -Name publish -ItemType Directory -Force
 
     "PublishDir = $publishDir"
-    Copy-Item -Path "$($ProjectRoot)\TOPdeskPS" -Destination $publishDir.FullName -Recurse -Force
+    Copy-Item -Path "$($ProjectRoot)\TOPdesk" -Destination $publishDir.FullName -Recurse -Force
 
 
     #region Gather text data to compile
@@ -161,7 +161,7 @@ Task Compile -depends Test {
     foreach ($line in (Get-Content "$ProjectRoot\build\filesBefore.txt" | Where-Object { $_ -notlike "#*" })) {
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
 
-        $basePath = Join-Path "$($publishDir.FullName)\TOPdeskPS" $line
+        $basePath = Join-Path "$($publishDir.FullName)\TOPdesk" $line
         foreach ($entry in (Resolve-Path -Path $basePath)) {
             $item = Get-Item $entry
             if ($item.PSIsContainer) { continue }
@@ -174,14 +174,14 @@ Task Compile -depends Test {
 
 
     # Gather commands
-    "Project NAme: TOPdeskPS"
+    "Project NAme: TOPdesk"
     ""
-    $InternalFunctions = Get-Item "$($publishDir.FullName)\TOPdeskPS\internal\functions"
+    $InternalFunctions = Get-Item "$($publishDir.FullName)\TOPdesk\internal\functions"
 
     Get-ChildItem -Path $InternalFunctions -Recurse -File -Filter "*.ps1" | ForEach-Object {
         $text += [System.IO.File]::ReadAllText($_.FullName)
     }
-    Get-ChildItem -Path "$($publishDir.FullName)\TOPdeskPS\functions\" -Recurse -File -Filter "*.ps1" | ForEach-Object {
+    Get-ChildItem -Path "$($publishDir.FullName)\TOPdesk\functions\" -Recurse -File -Filter "*.ps1" | ForEach-Object {
         $text += [System.IO.File]::ReadAllText($_.FullName)
     }
 
@@ -189,7 +189,7 @@ Task Compile -depends Test {
     foreach ($line in (Get-Content "$ProjectRoot\build\filesAfter.txt" | Where-Object { $_ -notlike "#*" })) {
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
 
-        $basePath = Join-Path "$($publishDir.FullName)\TOPdeskPS" $line
+        $basePath = Join-Path "$($publishDir.FullName)\TOPdesk" $line
         foreach ($entry in (Resolve-Path -Path $basePath)) {
             $item = Get-Item $entry
             if ($item.PSIsContainer) { continue }
@@ -201,15 +201,15 @@ Task Compile -depends Test {
     #endregion Gather text data to compile
 
     #region Update the psm1 file
-    $fileData = [System.IO.File]::ReadAllText("$($publishDir.FullName)\TOPdeskPS\TOPdeskPS.psm1")
+    $fileData = [System.IO.File]::ReadAllText("$($publishDir.FullName)\TOPdesk\TOPdesk.psm1")
     $fileData = $fileData.Replace('"<was not compiled>"', '"<was compiled>"')
     $fileData = $fileData.Replace('"<compile code into here>"', ($text -join "`n`n"))
-    [System.IO.File]::WriteAllText("$($publishDir.FullName)\TOPdeskPS\$env:BHProjectName.psm1", $fileData, [System.Text.Encoding]::UTF8)
+    [System.IO.File]::WriteAllText("$($publishDir.FullName)\TOPdesk\$env:BHProjectName.psm1", $fileData, [System.Text.Encoding]::UTF8)
     #endregion Update the psm1 file
 }
 
 Task Deploy -Depends compile {
     $lines
     'publishing the module to the gallery.'
-    Publish-Module -Path "$ProjectRoot\publish\TOPdeskPS" -NuGetApiKey $Key
+    Publish-Module -Path "$ProjectRoot\publish\TOPdesk" -NuGetApiKey $Key
 }

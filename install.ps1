@@ -34,13 +34,13 @@ Param (
 
 #region Configuration for cloning script
 # Name of the module that is being cloned
-$ModuleName = "TOPdeskPS"
+$ModuleName = "TOPdesk"
 
 # Base path to the github repository
-$BaseUrl = "https://github.com/AndrewPla/TOPdeskPS"
+$BaseUrl = "https://github.com/Kraleemil/TOPdesk"
 
 # If the module is in a subfolder of the cloned repository, specify relative path here. Empty string to skip.
-$SubFolder = "TOPdeskPS"
+$SubFolder = "TOPdesk"
 #endregion Configuration for cloning script
 
 #region Utility Functions

@@ -1,0 +1,309 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+	<ViewDefinitions>
+
+		<View>
+			<Name>TOPdesk.BasicObj</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.BasicObj</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>35</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>Name</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>id</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+		<View>
+			<Name>TOPdesk.Incident</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Incident</TypeName>
+			</ViewSelectedBy>
+			<ListControl>
+				<ListEntries>
+					<ListEntry>
+						<ListItems>
+							<ListItem>
+								<PropertyName>Number</PropertyName>
+							</ListItem>
+							<ListItem>
+								<PropertyName>id</PropertyName>
+							</ListItem>
+							<ListItem>
+								<PropertyName>Caller</PropertyName>
+							</ListItem>
+							<ListItem>
+								<PropertyName>Status</PropertyName>
+							</ListItem>
+							<ListItem>
+								<PropertyName>Closed</PropertyName>
+							</ListItem>
+							<ListItem>
+								<PropertyName>briefDescription</PropertyName>
+							</ListItem>
+						</ListItems>
+					</ListEntry>
+				</ListEntries>
+			</ListControl>
+		</View>
+		<View>
+			<Name>TOPdesk.Person</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Person</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>45</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>DynamicName</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>Email</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+		<View>
+			<Name>TOPdesk.Branch</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Branch</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>Name</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>id</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+		<View>
+			<Name>TOPdesk.Branch</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Branch</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>Name</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>id</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+
+		<View>
+			<Name>TOPdesk.ArchiveReason</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.ArchiveReason</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>Name</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>id</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+		<View>
+			<Name>TOPdesk.Asset</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Asset</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>15</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>5</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>text</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>archived</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>@etag</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>id</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+
+		<View>
+			<Name>TOPdesk.Operator</Name>
+			<ViewSelectedBy>
+				<TypeName>TOPdesk.Operator</TypeName>
+			</ViewSelectedBy>
+			<TableControl>
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Width>25</Width>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>DynamicName</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>LoginName</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<PropertyName>Branch</PropertyName>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+			</TableControl>
+		</View>
+
+	</ViewDefinitions>
+</Configuration>

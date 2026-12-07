@@ -34,7 +34,7 @@
     </parameter>
   </parameters>
   <content>
-    <templateFile condition="$PLASTER_PARAM_Method -eq 'GET'" source='GETfunction.txt' destination='TOPdeskPS\functions\${PLASTER_PARAM_ApiName}\${PLASTER_PARAM_FunctionName}.ps1'/>
-    <templateFile condition="$PLASTER_PARAM_Method -eq 'notGET'" source='POSTfunction.txt' destination='TOPdeskPS\functions\${PLASTER_PARAM_ApiName}\${PLASTER_PARAM_FunctionName}.ps1'/>
+    <templateFile condition="$PLASTER_PARAM_Method -eq 'GET'" source='GETfunction.txt' destination='TOPdesk\functions\${PLASTER_PARAM_ApiName}\${PLASTER_PARAM_FunctionName}.ps1'/>
+    <templateFile condition="$PLASTER_PARAM_Method -eq 'notGET'" source='POSTfunction.txt' destination='TOPdesk\functions\${PLASTER_PARAM_ApiName}\${PLASTER_PARAM_FunctionName}.ps1'/>
   </content>
 </plasterManifest>
