@@ -360,7 +360,8 @@ Cannot be filled in if the incident has a supplier service linked.
             }
         }
 
-        $IncidentURL = (Get-TdUrl) + "/tas/api/incidents/number/$([uri]::EscapeDataString($Number.ToLower()))"
+        $escapedNumber = [uri]::EscapeDataString($Number.ToLower())
+        $IncidentURL = (Get-TdUrl) + "/tas/api/incidents/number/$escapedNumber"
 
         $Body = [PSCustomObject]@{ }
         $callerBody = [PSCustomObject]@{ }
