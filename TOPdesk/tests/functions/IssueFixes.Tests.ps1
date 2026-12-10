@@ -29,6 +29,35 @@ Describe "Fixes from the original repository's issues and pull requests" {
             $body.PSObject.Properties.Name -contains 'object' | Should Be $false
         }
 
+        It "Set-TdIncident -SubcategoryId and -CategoryId send ids" {
+            $id = '11111111-2222-3333-4444-555555555555'
+            Set-TdIncident -Number 'I2401-001' -SubcategoryId $id -CategoryId $id -Confirm:$false
+            $body = $script:call.Body | ConvertFrom-Json
+            $body.subcategory.id | Should Be $id
+            $body.category.id | Should Be $id
+        }
+
+        It "Set-TdIncident rejects an id together with a name, and a malformed id" {
+            { Set-TdIncident -Number 'I2401-001' -Subcategory 'x' -SubcategoryId '11111111-2222-3333-4444-555555555555' -Confirm:$false } | Should Throw
+            { Set-TdIncident -Number 'I2401-001' -SubcategoryId 'not-a-guid' -Confirm:$false } | Should Throw
+        }
+
+        It "Set-TdIncident escapes the incident number in the url" {
+            Set-TdIncident -Number 'I1/../operators' -Action 'x' -Confirm:$false
+            $script:call.Uri | Should Not Match '/\.\./'
+        }
+
+        It "New-TdIncident -SubcategoryId and -ObjectId send ids" {
+            New-TdIncident -BriefDescription 'Test' -SubcategoryId 's1' -ObjectId 'o1' -Confirm:$false
+            $body = $script:call.Body | ConvertFrom-Json
+            $body.subcategory.id | Should Be 's1'
+            $body.object.id | Should Be 'o1'
+        }
+
+        It "Invoke-TdMethod refuses to send stored credentials to another host" {
+            { Invoke-TdMethod -Uri 'https://evil.example/tas/api/x' } | Should Throw
+        }
+
         It "Set-TdIncident accepts -IncidentNumber as in its old example (issue #110)" {
             Set-TdIncident -IncidentNumber 'I2401-001' -Action 'Test' -Confirm:$false
             $script:call.Uri | Should Be 'https://td.example/tas/api/incidents/number/i2401-001'

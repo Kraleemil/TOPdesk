@@ -97,6 +97,16 @@ For partials, if not provided, will be automatically copied from the main incide
 Can be set by persons only when the appropriate setting for the new call form is checked.
 It is an error to provide both an id and a name. If a subcategory is provided without a category, the corresponding category will be filled in automatically, unless there are multiple matching categories, in which case the request will fail.
 
+.PARAMETER SubcategoryId
+Subcategory by id.
+Can be set by operators.
+It is an error to provide both an id and a name.
+
+.PARAMETER ObjectId
+Object by id.
+Can be set by operators.
+It is an error to provide both an id and a name.
+
 .PARAMETER ExternalNumber
 External number.
 Can only be set by operators.
@@ -308,9 +318,13 @@ Values for the optional fields on tab 2 of the incident, as a hashtable with the
 
         [string]$Subcategory,
 
+        [string]$SubcategoryId,
+
+        [string]$ObjectId,
+
         [string]$MainIncidentId,
 
-        [ValidateCount(0, 80)]
+        [ValidateLength(0, 80)]
         [string]
         $BriefDescription,
 
@@ -501,6 +515,14 @@ Values for the optional fields on tab 2 of the incident, as a hashtable with the
                     name = $Category
                 }
                 $Body | Add-Member -MemberType NoteProperty -Name 'category' -Value $CategoryValue
+            }
+
+            SubcategoryId {
+                $Body | Add-Member -MemberType NoteProperty -Name 'subcategory' -Value ([pscustomobject]@{id = $SubcategoryId })
+            }
+
+            ObjectId {
+                $Body | Add-Member -MemberType NoteProperty -Name 'object' -Value ([pscustomobject]@{id = $ObjectId })
             }
 
             CategoryId {

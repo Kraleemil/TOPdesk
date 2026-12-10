@@ -88,7 +88,9 @@
 
     process {
         Write-PsfMessage "ParameterSetName: $($PsCmdlet.ParameterSetName)" -level InternalComment
-        Write-PSfMessage "PSBoundParameters: $($PSBoundParameters | Out-String)" -level InternalComment
+        # Never log the bound parameters as-is: -Token holds a credential.
+        $loggedKeys = $PSBoundParameters.Keys | Where-Object { $_ -notin 'Token', 'Body' }
+        Write-PSfMessage "PSBoundParameters: $($loggedKeys -join ', ')" -level InternalComment
 
         if ($Token) {
             $Headers = @{
@@ -100,6 +102,11 @@
                 throw 'no connection to topdesk, try running Connect-TdService'
             }
             else {
+                # The stored credential may only be sent to the TOPdesk instance we connected to.
+                $registered = [uri](Get-TdUrl)
+                if ($Uri.IsAbsoluteUri -and ($Uri.Scheme -ne $registered.Scheme -or $Uri.Authority -ne $registered.Authority)) {
+                    throw "Refusing to send the TOPdesk credentials to '$($Uri.Authority)': it is not the connected TOPdesk instance ('$($registered.Authority)')."
+                }
                 $Headers = @{
                     'Authorization' = $Script:__LoginToken
                 }
