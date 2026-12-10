@@ -1,20 +1,6 @@
 # TOPdesk Release History
 
-## 0.2.1
-
-The module is renamed from TOPdeskPS to TOPdesk, after the repository (now github.com/Kraleemil/TOPdesk), and is published under that name in the PowerShell Gallery: `Install-Module TOPdesk`. The commands keep their names. Settings are now stored as `TOPdesk.*` instead of `TOPdeskPS.*`, so a URL saved with `Connect-TdService -Register` must be registered once more.
-
-Fixes for open issues and pull requests of the original repository (AndrewPla/TOPdeskPS).
-
-### Fixed
-* New-TdIncident and Set-TdIncident -BriefDescription used ValidateCount on a string; it now limits the length to 80 characters.
-* Get-TdBranchFilter no longer requires -Operator (AndrewPla/TOPdeskPS#123).
-* Get-TdCategoryFilter -Operator used an undefined variable and asked for the wrong url.
-* Set-TdIncident -LocationId set the incident's object instead of its location (AndrewPla/TOPdeskPS#109).
-* Set-TdIncident accepts -IncidentNumber again, as its documentation example uses (AndrewPla/TOPdeskPS#110).
-* Disconnect-TdService failed after connecting with an application password; it now only forgets the credentials then, and always clears the token (AndrewPla/TOPdeskPS#102).
-* New-TdIncident sent the property "Closed" instead of "closed" (from AndrewPla/TOPdeskPS#99).
-* New-TdIncident and Set-TdIncident serialize nested values (caller, optional fields) completely.
+## 0.2.2
 
 ### Security
 * Invoke-TdMethod no longer writes the -Token value to the debug log, and refuses to send the stored credentials to a host other than the connected TOPdesk instance.
@@ -23,6 +9,26 @@ Fixes for open issues and pull requests of the original repository (AndrewPla/TO
 
 ### Added
 * Set-TdIncident: -CategoryId, -SubcategoryId, -ObjectName and -LocationName. New-TdIncident: -SubcategoryId and -ObjectId. Giving both an id and a name is an error.
+
+### Fixed
+* New-TdIncident and Set-TdIncident -BriefDescription used ValidateCount on a string; it now limits the length to 80 characters.
+
+## 0.2.1
+
+The module is renamed from TOPdeskPS to TOPdesk, after the repository (now github.com/Kraleemil/TOPdesk), and is published under that name in the PowerShell Gallery: `Install-Module TOPdesk`. The commands keep their names. Settings are now stored as `TOPdesk.*` instead of `TOPdeskPS.*`, so a URL saved with `Connect-TdService -Register` must be registered once more.
+
+Fixes for open issues and pull requests of the original repository (AndrewPla/TOPdeskPS).
+
+### Fixed
+* Get-TdBranchFilter no longer requires -Operator (AndrewPla/TOPdeskPS#123).
+* Get-TdCategoryFilter -Operator used an undefined variable and asked for the wrong url.
+* Set-TdIncident -LocationId set the incident's object instead of its location (AndrewPla/TOPdeskPS#109).
+* Set-TdIncident accepts -IncidentNumber again, as its documentation example uses (AndrewPla/TOPdeskPS#110).
+* Disconnect-TdService failed after connecting with an application password; it now only forgets the credentials then, and always clears the token (AndrewPla/TOPdeskPS#102).
+* New-TdIncident sent the property "Closed" instead of "closed" (from AndrewPla/TOPdeskPS#99).
+* New-TdIncident and Set-TdIncident serialize nested values (caller, optional fields) completely.
+
+### Added
 * New-TdIncident and Set-TdIncident: -OptionalFields1 and -OptionalFields2 (AndrewPla/TOPdeskPS#106).
 * Get-TdAsset -LinkedTo (from AndrewPla/TOPdeskPS#99); -Archived alone now queries archived assets and is sent as true/false (from AndrewPla/TOPdeskPS#125).
 * Get-TdAssetTemplateBlank -TemplateId, also from the pipeline (from AndrewPla/TOPdeskPS#99).
