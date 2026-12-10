@@ -84,7 +84,17 @@
         $EnableException
     )
     Write-PSFMessage "ParameterSetName: $($PsCmdlet.ParameterSetName)" -level Debug
-    Write-PSFMessage "PSBoundParameters: $($PSBoundParameters | Out-String)" -Level Debug
+    Write-PSFMessage "PSBoundParameters: $($PSBoundParameters.Keys -join ', ')" -Level Debug
+
+    $Url = $Url.TrimEnd('/')
+    $parsedUrl = $null
+    if (-not [uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$parsedUrl) -or $parsedUrl.Scheme -notin 'http', 'https') {
+        Stop-PSFFunction -Message "'$Url' is not a valid http(s) TOPdesk url." -EnableException $true -Cmdlet $PSCmdlet
+        return
+    }
+    if ($parsedUrl.Scheme -eq 'http') {
+        Write-PSFMessage -Level Warning -Message "The url '$Url' uses http, so your credentials and data are sent unencrypted. Use https."
+    }
     $resourceUri = "$url/tas/api/login/$UserType"
 
     if ($ApplicationPassword) {

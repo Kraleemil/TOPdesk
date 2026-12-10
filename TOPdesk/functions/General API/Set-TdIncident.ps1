@@ -53,8 +53,24 @@
 	.PARAMETER Category
 		The name of the category for the incident. Can be set by operators. If not provided to partial incidents, the category will be automatically copied from the main incident.
 
+	.PARAMETER CategoryId
+		The id (UUID) of the category for the incident. Can be set by operators.
+		Use Get-TdCategory to find the id. It is an error to provide both Category and CategoryId.
+
+	.PARAMETER SubcategoryId
+		The id (UUID) of the subcategory for the incident. Can be set by operators.
+		Use Get-TdSubcategory to find the id. It is an error to provide both Subcategory and SubcategoryId.
+
+	.PARAMETER ObjectName
+		The name of the object for the incident. Can be set by operators.
+		Use ObjectId to set it by id instead. It is an error to provide both.
+
+	.PARAMETER LocationName
+		The name of the location for the incident. Can be set by operators.
+		Use LocationId to set it by id instead. It is an error to provide both.
+
 	.PARAMETER Subcategory
-		The name of the category for the incident. Can be set by operators.
+		The name of the subcategory for the incident. Can be set by operators.
 		If a subcategory is provided without a category, the corresponding category will be filledi n automatically, unless there are multiple matching categories, in which case the request will fail.
 		If not provided to partial incidents, the category will be automatically copied from the main incident.
 
@@ -209,7 +225,7 @@ Cannot be filled in if the incident has a supplier service linked.
         [switch]
         $ActionInvisibleForCaller,
 
-        [ValidateCount(0, 80)]
+        [ValidateLength(0, 80)]
         [string]
         $BriefDescription,
 
@@ -221,6 +237,20 @@ Cannot be filled in if the incident has a supplier service linked.
 
         [string]
         $Subcategory,
+
+        [ValidatePattern('^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$')]
+        [string]
+        $CategoryId,
+
+        [ValidatePattern('^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$')]
+        [string]
+        $SubcategoryId,
+
+        [string]
+        $ObjectName,
+
+        [string]
+        $LocationName,
 
         [PSFValidatePattern('\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*', ErrorMessage = '{0} is not a valid email address.')]
         [string]
@@ -324,7 +354,14 @@ Cannot be filled in if the incident has a supplier service linked.
         Write-PSFMessage -Level InternalComment -Message "ParameterSetName: $($PsCmdlet.ParameterSetName)"
         Write-PSFMessage -Level InternalComment -Message "PSBoundParameters: $($PSBoundParameters | Out-String)"
 
-        $IncidentURL = (Get-TdUrl) + "/tas/api/incidents/number/$($Number.ToLower())"
+        foreach ($pair in @(@('Category', 'CategoryId'), @('Subcategory', 'SubcategoryId'), @('ObjectName', 'ObjectId'), @('LocationName', 'LocationId'))) {
+            if ($PSBoundParameters.ContainsKey($pair[0]) -and $PSBoundParameters.ContainsKey($pair[1])) {
+                throw "Specify either -$($pair[0]) or -$($pair[1]), not both."
+            }
+        }
+
+        $escapedNumber = [uri]::EscapeDataString($Number.ToLower())
+        $IncidentURL = (Get-TdUrl) + "/tas/api/incidents/number/$escapedNumber"
 
         $Body = [PSCustomObject]@{ }
         $callerBody = [PSCustomObject]@{ }
@@ -345,9 +382,6 @@ Cannot be filled in if the incident has a supplier service linked.
             BriefDescription {
                 $Body | Add-Member -MemberType NoteProperty -Name 'briefDescription' -Value $BriefDescription
             }
-            Status {
-                $Body | Add-Member -MemberType NoteProperty -Name 'status' -Value $Status
-            }
             Request {
                 $Body | Add-Member -MemberType NoteProperty -Name 'request' -Value $Request
             }
@@ -364,6 +398,18 @@ Cannot be filled in if the incident has a supplier service linked.
                     name = $Subcategory
                 }
                 $Body | Add-Member -MemberType NoteProperty -Name 'subcategory' -Value $SubcategoryValue
+            }
+            SubcategoryId {
+                $Body | Add-Member -MemberType NoteProperty -Name 'subcategory' -Value @{ id = $SubcategoryId }
+            }
+            CategoryId {
+                $Body | Add-Member -MemberType NoteProperty -Name 'category' -Value @{ id = $CategoryId }
+            }
+            ObjectName {
+                $Body | Add-Member -MemberType NoteProperty -Name 'object' -Value @{ name = $ObjectName }
+            }
+            LocationName {
+                $Body | Add-Member -MemberType NoteProperty -Name 'location' -Value @{ name = $LocationName }
             }
             Category {
                 $CategoryValue = @{
